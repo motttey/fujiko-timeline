@@ -130,9 +130,12 @@ const Timeline: React.FC = () => {
     const yScaleMulti = d3
       .scalePoint<string>()
       .domain(
-        Array.from(groupedByYearAndWork.entries()).flatMap(([year, workMap]) =>
-          Array.from(workMap.keys()).map((work) => `${year}-${work}`)
-        )
+        Array.from(groupedByYearAndWork.entries()).reduce<string[]>((acc, [year, workMap]) => {
+          workMap.forEach((_, work) => {
+            acc.push(`${year}-${work}`);
+          });
+          return acc;
+        }, [])
       )
       .range([margin.top, height - margin.bottom])
       .padding(0.5);
