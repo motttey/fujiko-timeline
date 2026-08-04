@@ -1,7 +1,7 @@
 {
   "name": "fujiko-timeline",
   "version": "1.0.0",
-  "description": "藤子不二雄先生に関する出来事を時系列で表示するWebアプリケーション",
+  "description": "藤子不二雄先生に関する出来事(過去の証言)を時系列で表示するWebアプリケーション",
   "main": "index.js",
   "scripts": {
     "prestart": "node scripts/fetch-data.js",
